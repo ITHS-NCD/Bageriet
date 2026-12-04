@@ -1,0 +1,52 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:Client.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Client.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Client">
+
+        <Design.DataContext><vm:MainWindowViewModel/></Design.DataContext>
+
+        <Grid ColumnDefinitions="Auto,*" ShowGridLines="True" Background="{DynamicResource BackgroundColor}">
+            <Border>
+                <Grid RowDefinitions="*,auto" ShowGridLines="False">
+                    <StackPanel Grid.Column="0" Spacing="8" Margin="20 10">
+
+                        <Label Content="Westcoast Education" FontSize="24" Padding="5" Margin="5" HorizontalAlignment="Center"  />
+                        
+                        <Button Classes="menu" Command="{Binding GoToHomeCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Label Classes="iconMenu" FontFamily="{DynamicResource IconFont}" Content="&#xE2c2;" />
+                                <Label Content="Hem" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Classes="menu" Command="{Binding GoToIngredientsCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <Label Classes="iconMenu" FontFamily="{DynamicResource IconFont}" Content="&#xE73E;" />
+                                <Label Content="Elever" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Classes="menu" Command="{Binding GoToSuppliersCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <Label Classes="iconMenu" FontFamily="{DynamicResource IconFont}" Content="&#xE600;" />
+                                <Label Content="Lärare" />
+                            </StackPanel>
+                        </Button>
+
+                    </StackPanel>
+                    <Button Classes="menu" Grid.Row="1" VerticalAlignment="Bottom" Margin="20 10" >
+                            <StackPanel Orientation="Horizontal">
+                                <Label FontFamily="{DynamicResource IconFont}" FontSize="24" Content="&#xE270;" Padding="0 4 3 0" />
+                                <Label Content="Inställningar" />
+                            </StackPanel>
+                        </Button>
+                </Grid>
+            </Border>
+            <UserControl Grid.Column="1" Padding="24" Content="{Binding CurrentView}" />
+        </Grid>
+</Window>
