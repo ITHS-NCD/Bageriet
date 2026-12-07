@@ -28,9 +28,9 @@ public class IngredientConfiguration : IEntityTypeConfiguration<Ingredient>
             .HasColumnName("kgPrice")
             .HasPrecision(18, 2);
 
-        builder.ToTable(x => x.HasCheckConstraint(
-            "CK_IngredientPrice_NonNegative",
-            "kgPrice >= 0"
-        ));
+        // builder.ToTable(x => x.HasCheckConstraint(
+        //     "CK_IngredientPrice_NonNegative",
+        //     "kgprice >= 0"
+        // ));
     }
 }

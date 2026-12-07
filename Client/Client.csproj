@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <UserSecretsId>556f13bb-bd79-4e84-8c79-0c6993cbcccf</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

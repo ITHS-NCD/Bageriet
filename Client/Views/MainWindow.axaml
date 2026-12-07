@@ -27,14 +27,14 @@
                         <Button Classes="menu" Command="{Binding GoToIngredientsCommand}">
                             <StackPanel Orientation="Horizontal">
                                 <Label Classes="iconMenu" FontFamily="{DynamicResource IconFont}" Content="&#xE73E;" />
-                                <Label Content="Elever" />
+                                <Label Content="Ingredienser" />
                             </StackPanel>
                         </Button>
 
                         <Button Classes="menu" Command="{Binding GoToSuppliersCommand}">
                             <StackPanel Orientation="Horizontal">
                                 <Label Classes="iconMenu" FontFamily="{DynamicResource IconFont}" Content="&#xE600;" />
-                                <Label Content="Lärare" />
+                                <Label Content="Leverantörer" />
                             </StackPanel>
                         </Button>
 
