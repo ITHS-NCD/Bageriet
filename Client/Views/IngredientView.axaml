@@ -10,7 +10,7 @@
              <Design.DataContext><vm:IngredientViewModel/></Design.DataContext>
 
             <StackPanel>
-              <TextBlock Classes="pageTitle" Text="Våra produkter"/>
+              <TextBlock Classes="pageTitle" Text="{Binding PageTitle}" />
               <TextBox Text="{Binding SearchValue}"
                       PlaceholderText="Sök efter produknamn"
                       HorizontalAlignment="Left"

@@ -19,6 +19,19 @@ public class PageViewFactory : IPageViewFactory
         };
     }
 
+
+
+
+    private readonly Func<PageViewsEnum, ViewModelBase> _pageFactory;
+    public PageViewFactory(Func<PageViewsEnum, ViewModelBase> pageFactory)
+    {
+        _pageFactory = pageFactory;
+    }
+
+    // public ViewModelBase LoadPageViewModel(PageViewsEnum page)
+    // {
+    //     return _pageFactory.Invoke(page);
+    // }
     public ViewModelBase LoadPageViewModel(PageViewsEnum pageEnum, string id)
     {
         return pageEnum switch
