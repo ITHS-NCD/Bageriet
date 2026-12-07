@@ -12,7 +12,8 @@ public class PageViewFactory : IPageViewFactory
         return pageEnum switch
         {
             PageViewsEnum.Home => new HomeViewModel(),
-
+            PageViewsEnum.Ingredient => new IngredientViewModel(),
+            PageViewsEnum.Supplier => new SupplierViewModel(),
 
             _ => throw new InvalidOperationException("Det fanns inte det du ville ha")
         };
