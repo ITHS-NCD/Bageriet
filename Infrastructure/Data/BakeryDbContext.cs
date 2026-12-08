@@ -13,5 +13,9 @@ public class BakeryDbContext(DbContextOptions options) : DbContext(options)
     {
         modelBuilder.ApplyConfiguration(new IngredientConfiguration());
         modelBuilder.ApplyConfiguration(new SupplierConfiguration());
+        modelBuilder.ApplyConfiguration(new AddressConfiguration());
+        modelBuilder.ApplyConfiguration(new CityConfiguration());
+        modelBuilder.ApplyConfiguration(new ContactPersonConfiguration());
+        modelBuilder.ApplyConfiguration(new PostalCodeConfiguration());
     }
 }

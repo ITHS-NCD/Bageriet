@@ -21,8 +21,8 @@ public class IngredientConfiguration : IEntityTypeConfiguration<Ingredient>
         builder.Property(n => n.ItemNumber)
             .HasColumnName("itemNumber")
             .HasMaxLength(15)
-            .IsUnicode(true)
             .IsRequired();
+        builder.HasIndex(x => x.ItemNumber).IsUnique();
 
         builder.Property(p => p.KgPrice)
             .HasColumnName("kgPrice")

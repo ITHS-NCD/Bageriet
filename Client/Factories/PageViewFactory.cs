@@ -20,8 +20,6 @@ public class PageViewFactory : IPageViewFactory
     }
 
 
-
-
     private readonly Func<PageViewsEnum, ViewModelBase> _pageFactory;
     public PageViewFactory(Func<PageViewsEnum, ViewModelBase> pageFactory)
     {

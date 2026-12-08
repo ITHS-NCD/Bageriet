@@ -14,6 +14,7 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
             .HasColumnName("supplierName")
             .HasColumnType("VARCHAR(80)")
             .IsRequired();
+        builder.HasIndex(x => x.SupplierName).IsUnique();
 
         builder.Property(i => i.Id)
             .HasColumnName("id");
