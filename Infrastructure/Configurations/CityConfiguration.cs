@@ -10,6 +10,9 @@ public class CityConfiguration : IEntityTypeConfiguration<City>
     {
         builder.ToTable("cities");
 
+        builder.Property(x => x.Id)
+            .HasColumnName("id");
+
         builder.Property(x => x.Name)
             .HasColumnName("city")
             .HasMaxLength(60)

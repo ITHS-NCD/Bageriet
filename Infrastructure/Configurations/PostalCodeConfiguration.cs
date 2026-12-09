@@ -10,6 +10,9 @@ public class PostalCodeConfiguration : IEntityTypeConfiguration<PostalCode>
     {
         builder.ToTable("postalCodes");
 
+        builder.Property(x => x.Id)
+            .HasColumnName("id");
+
         builder.Property(x => x.Code)
             .HasColumnName("code")
             .HasMaxLength(6)

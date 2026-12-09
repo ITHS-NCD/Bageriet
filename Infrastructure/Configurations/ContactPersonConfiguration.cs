@@ -10,12 +10,15 @@ public class ContactPersonConfiguration : IEntityTypeConfiguration<ContactPerson
     {
         builder.ToTable("contactPersons");
 
+        builder.Property(x => x.Id)
+            .HasColumnName("id");
+
         builder.Property(x => x.FirstName)
             .HasColumnName("firstName")
             .HasMaxLength(20)
             .IsRequired();
 
-        builder.Property(x => x.LastMame)
+        builder.Property(x => x.LastName)
             .HasColumnName("lastName")
             .HasMaxLength(80)
             .IsRequired();

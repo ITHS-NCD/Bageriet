@@ -7,17 +7,17 @@ namespace Client.Factories;
 
 public class PageViewFactory : IPageViewFactory
 {
-    public ViewModelBase LoadPageViewModel(PageViewsEnum pageEnum)
-    {
-        return pageEnum switch
-        {
-            PageViewsEnum.Home => new HomeViewModel(),
-            PageViewsEnum.Ingredient => new IngredientViewModel(),
-            PageViewsEnum.Supplier => new SupplierViewModel(),
+    // public ViewModelBase LoadPageViewModel(PageViewsEnum pageEnum)
+    // {
+    //     return pageEnum switch
+    //     {
+    //         PageViewsEnum.Home => new HomeViewModel(),
+    //         PageViewsEnum.Ingredient => new IngredientViewModel(),
+    //         PageViewsEnum.Supplier => new SupplierViewModel(),
 
-            _ => throw new InvalidOperationException("Det fanns inte det du ville ha")
-        };
-    }
+    //         _ => throw new InvalidOperationException("Det fanns inte det du ville ha")
+    //     };
+    // }
 
 
     private readonly Func<PageViewsEnum, ViewModelBase> _pageFactory;
@@ -26,16 +26,16 @@ public class PageViewFactory : IPageViewFactory
         _pageFactory = pageFactory;
     }
 
-    // public ViewModelBase LoadPageViewModel(PageViewsEnum page)
-    // {
-    //     return _pageFactory.Invoke(page);
-    // }
-    public ViewModelBase LoadPageViewModel(PageViewsEnum pageEnum, string id)
+    public ViewModelBase LoadPageViewModel(PageViewsEnum page)
     {
-        return pageEnum switch
-        {
-            // PageViewsEnum.EditStudent => new EditStudentViewModel(new StudentService(), id)
-            _ => throw new InvalidOperationException("Det fanns inte det du ville ha")
-        };
+        return _pageFactory.Invoke(page);
     }
+    // public ViewModelBase LoadPageViewModel(PageViewsEnum pageEnum, string id)
+    // {
+    //     return pageEnum switch
+    //     {
+    //         // PageViewsEnum.EditStudent => new EditStudentViewModel(new StudentService(), id)
+    //         _ => throw new InvalidOperationException("Det fanns inte det du ville ha")
+    //     };
+    // }
 }

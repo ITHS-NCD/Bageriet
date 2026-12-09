@@ -40,7 +40,21 @@ public partial class App : Application
         var serviceProvider = collection.BuildServiceProvider();
         var vm = serviceProvider.GetRequiredService<MainWindowViewModel>();
 
+
         var context = serviceProvider.GetRequiredService<BakeryDbContext>();
+
+        try
+        {
+            context.Database.Migrate();
+            SeedData.AddData(context);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            throw;
+        }
+
+
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {

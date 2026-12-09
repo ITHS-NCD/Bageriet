@@ -10,6 +10,9 @@ public class AddressConfiguration : IEntityTypeConfiguration<Address>
     {
         builder.ToTable("addresses");
 
+        builder.Property(x => x.Id)
+            .HasColumnName("id");
+
         builder.Property(x => x.AddressLine)
             .HasColumnName("addressLine")
             .HasMaxLength(60)

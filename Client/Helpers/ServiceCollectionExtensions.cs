@@ -1,4 +1,5 @@
 using System;
+using Client.Enums;
 using Client.Factories;
 using Client.Interfaces;
 using Client.ViewModels;
@@ -18,5 +19,13 @@ public static class ServiceCollectionExtensions
         collection.AddTransient<SupplierViewModel>();
         collection.AddSingleton<IPageViewFactory, PageViewFactory>();
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
+        collection.AddSingleton<Func<PageViewsEnum, ViewModelBase>>(c => name => name switch
+        {
+            PageViewsEnum.Home => c.GetRequiredService<HomeViewModel>(),
+            PageViewsEnum.Supplier => c.GetRequiredService<SupplierViewModel>(),
+            PageViewsEnum.Ingredient => c.GetRequiredService<IngredientViewModel>(),
+            _ => throw new InvalidOperationException()
+        });
     }
 }

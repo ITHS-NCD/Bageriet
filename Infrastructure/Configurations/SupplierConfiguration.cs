@@ -10,6 +10,9 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
     {
         builder.ToTable("suppliers");
 
+        builder.Property(x => x.Id)
+            .HasColumnName("id");
+
         builder.Property(n => n.SupplierName)
             .HasColumnName("supplierName")
             .HasColumnType("VARCHAR(80)")

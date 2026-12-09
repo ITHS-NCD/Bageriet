@@ -18,6 +18,7 @@ public class SupplierSpecification : BaseSpecification<Supplier>
                 break;
         }
 
+        AddInclude("ContactPersons.Addresses.PostalCodes.Cities");
     }
 
 }
