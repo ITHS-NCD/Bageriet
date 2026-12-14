@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:Client.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Client.IngredientView"
+             x:Class="Client.Views.IngredientView"
              x:DataType="vm:IngredientViewModel">
 
              <Design.DataContext><vm:IngredientViewModel/></Design.DataContext>

@@ -17,16 +17,12 @@ public class ViewLocator : IDataTemplate
         var viewName = data.GetType().FullName!.Replace("ViewModel", "View", StringComparison.InvariantCulture);
         var view = Type.GetType(viewName);
 
-        if (view is not null)
-        {
-            var control = (Control)Activator.CreateInstance(view)!;
-            control.DataContext = data;
-            return control;
-        }
-        else
-        {
-            return null;
-        }
+        if (view is null) return null;
+
+        var control = (Control)Activator.CreateInstance(view)!;
+        control.DataContext = data;
+
+        return control;
     }
 
     public bool Match(object? data) => data is ViewModelBase;
