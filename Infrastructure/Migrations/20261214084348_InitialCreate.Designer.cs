@@ -11,7 +11,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Infrastructure.Migrations
 {
     [DbContext(typeof(BakeryDbContext))]
-    [Migration("20261208104532_InitialCreate")]
+    [Migration("20261214084348_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

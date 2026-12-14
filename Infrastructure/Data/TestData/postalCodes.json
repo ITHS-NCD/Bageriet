@@ -1,6 +1,56 @@
 [
   {
+    "id": 1,
     "code": "411 01",
-    "cityId": 1
+    "cityId": 1,
+    "addresses": []
+  },
+  {
+    "id": 2,
+    "code": "412 50",
+    "cityId": 1,
+    "addresses": []
+  },
+  {
+    "id": 3,
+    "code": "413 01",
+    "cityId": 1,
+    "addresses": []
+  },
+  {
+    "id": 4,
+    "code": "111 20",
+    "cityId": 2,
+    "addresses": []
+  },
+  {
+    "id": 5,
+    "code": "114 55",
+    "cityId": 2,
+    "addresses": []
+  },
+  {
+    "id": 6,
+    "code": "118 20",
+    "cityId": 2,
+    "addresses": []
+  },
+  {
+    "id": 7,
+    "code": "211 20",
+    "cityId": 3,
+    "addresses": []
+  },
+  {
+    "id": 8,
+    "code": "214 32",
+    "cityId": 3,
+    "addresses": []
+  },
+  {
+    "id": 9,
+    "code": "217 45",
+    "cityId": 3,
+    "addresses": []
   }
 ]

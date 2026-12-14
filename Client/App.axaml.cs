@@ -42,18 +42,18 @@ public partial class App : Application
         var vm = serviceProvider.GetRequiredService<MainWindowViewModel>();
 
 
-        var context = serviceProvider.GetRequiredService<BakeryDbContext>();
+        // var context = serviceProvider.GetRequiredService<BakeryDbContext>();
 
-        try
-        {
-            context.Database.Migrate();
-            SeedData.AddData(context);
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-            throw;
-        }
+        // try
+        // {
+        //     context.Database.Migrate();
+        //     SeedData.AddData(context);
+        // }
+        // catch (Exception ex)
+        // {
+        //     Console.WriteLine(ex.Message);
+        //     throw;
+        // }
 
 
 

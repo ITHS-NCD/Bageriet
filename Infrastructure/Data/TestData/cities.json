@@ -1,11 +1,14 @@
 [
   {
-    "name": "Göteborg"
+    "name": "Göteborg",
+    "postalCodes": []
   },
   {
-    "name": "Stockholm"
+    "name": "Stockholm",
+    "postalCodes": []
   },
   {
-    "name": "Malmö"
+    "name": "Malmö",
+    "postalCodes": []
   }
 ]
