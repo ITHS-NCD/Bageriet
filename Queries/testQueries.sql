@@ -1,54 +1,157 @@
 INSERT INTO cities(
     city
 )VALUES(
-    "Göteborg"
+    'Göteborg'
 ),(
-    "Stockholm"
+    'Stockholm'
 ),(
-    "Malmö"
+    'Malmö'
 );
 
 DELETE FROM cities;
 
-INSERT INTO "postalCodes"(code, "cityId")
-VALUES(12345, 1),(23456, 2);
+INSERT INTO "postalCodes"(
+    code, 
+    "cityId"
+)VALUES(
+    '411 01',
+    1
+),(
+    '412 50',
+    1
+),(
+    '413 01',
+    1
+),(
+    '111 20',
+    2
+),(
+    '114 55',
+    2
+),(
+    '118 20',
+    2
+),(
+    '211 20',
+    3
+),(
+    '214 32',
+    3
+),(
+    '217 45',
+    3
+);
+
+DELETE FROM "postalCodes";
 
 INSERT INTO addresses("addressLine","postalCodeId")
 VALUES(
-    "Avenyn 10",
+    'Avenyn 10',
     1
-);,(
-    "addressLine": "Kungsportsplatsen 2",
-    "postalCodeId": 1
 ),(
-    "addressLine": "Vasagatan 15",
-    "postalCodeId": 2
+    'Kungsportsplatsen 2',
+    1
 ),(
-    "addressLine": "Drottninggatan 25",
-    "postalCodeId": 4
+    'Vasagatan 15',
+    2
 ),(
-    "addressLine": "Sveavägen 45",
-    "postalCodeId": 5
+    'Drottninggatan 25',
+    2
 ),(
-    "addressLine": "Götgatan 30",
-    "postalCodeId": 6
+    'Sveavägen 45',
+    4
 ),(
-    "addressLine": "Södra Förstadsgatan 10",
-    "postalCodeId": 7
+    'Götgatan 30',
+    5
 ),(
-    "addressLine": "Lilla Torg 5",
-    "postalCodeId": 8
+    'Södra Förstadsgatan 10',
+    7
 ),(
-    "addressLine": "Ribersborgsvägen 20",
-    "postalCodeId": 9
+    'Lilla Torg 5',
+    8
+),(
+    'Ribersborgsvägen 20',
+    9
 );
 
-INSERT INTO "contactPersons"()
-VALUES(
-    "firstName": "Johan",
-    "lastName": "Andersson",
-    "email": "johan.andersson@mail.com",
-    "phone": "0701234567",
-    "addressId": 1
+DELETE FROM addresses;
+
+INSERT INTO "contactPersons"(
+    "firstName",
+    "lastName",
+    email,
+    phone
 )
+VALUES(
+    'Johan',
+    'Andersson',
+    'andsersson@mail.com',
+    '0701234567'
+),(
+    'Emma',
+    'Karlsson',
+    'karlsson@mail.com',
+    '0702345678'
+),(
+    'Erik',
+    'Johansson',
+    'johansson@mail.com',
+    '0703456789'
+),(
+    'Sara',
+    'Nilsson',
+    'nilsson@mail.com',
+    '0704567890'
+),(
+    'Marcus',
+    'Larsson',
+    'larsson@mail.com',
+    '0705678901'
+),(
+    'Anna',
+    'Eriksson',
+    'eriksson@mail.com',
+    '0706789012'
+),(
+    'Oscar',
+    'Persson',
+    'persson@mail.com',
+    '0707890123'
+),(
+    'Maja',
+    'Svensson',
+    'svensson@mail.com',
+    '0708901234'
+),(
+    'Daniel',
+    'Gustavsson',
+    'gustavsson@mail.com',
+    '0709012345'
+);
+
+INSERT INTO suppliers(
+    "supplierName",
+    "contactPersonId",
+    "addressId"
+)VALUES(
+    'Martin & Servera',
+    1,
+    1
+),(
+    'Kobia AB',
+    2,
+    2
+),(
+    'KåKå AB',
+    3,
+    3
+),(
+    'Nord Mills',
+    4,
+    4
+),(
+    'Arla Foods',
+    5,
+    5
+);
 

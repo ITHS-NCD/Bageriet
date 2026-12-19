@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "T/FKHt/8mUM=",
+  "dgSpecHash": "N4ttlSYfXa0=",
   "success": true,
   "projectFilePath": "C:\\Users\\raffe\\Documents\\Övningar\\Databashantering_Inlämningsuppgift-3\\Client\\Client.csproj",
   "expectedPackageFiles": [
@@ -102,7 +102,11 @@
     "C:\\Users\\raffe\\.nuget\\packages\\system.composition.runtime\\9.0.0\\system.composition.runtime.9.0.0.nupkg.sha512",
     "C:\\Users\\raffe\\.nuget\\packages\\system.composition.typedparts\\9.0.0\\system.composition.typedparts.9.0.0.nupkg.sha512",
     "C:\\Users\\raffe\\.nuget\\packages\\system.diagnostics.eventlog\\10.0.14\\system.diagnostics.eventlog.10.0.14.nupkg.sha512",
-    "C:\\Users\\raffe\\.nuget\\packages\\tmds.dbus.protocol\\0.94.1\\tmds.dbus.protocol.0.94.1.nupkg.sha512"
+    "C:\\Users\\raffe\\.nuget\\packages\\tmds.dbus.protocol\\0.94.1\\tmds.dbus.protocol.0.94.1.nupkg.sha512",
+    "C:\\Users\\raffe\\.nuget\\packages\\microsoft.netcore.app.ref\\10.0.16\\microsoft.netcore.app.ref.10.0.16.nupkg.sha512",
+    "C:\\Users\\raffe\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\10.0.16\\microsoft.windowsdesktop.app.ref.10.0.16.nupkg.sha512",
+    "C:\\Users\\raffe\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\10.0.16\\microsoft.aspnetcore.app.ref.10.0.16.nupkg.sha512",
+    "C:\\Users\\raffe\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\10.0.16\\microsoft.netcore.app.host.win-x64.10.0.16.nupkg.sha512"
   ],
   "logs": []
 }

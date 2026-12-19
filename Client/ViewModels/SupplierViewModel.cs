@@ -16,6 +16,10 @@ namespace Client.ViewModels;
 public partial class SupplierViewModel : ViewModelBase
 {
     private readonly IGenericRepository<Supplier>? _repo;
+    private int _supplierId;
+
+    [ObservableProperty]
+    public partial bool ShowDialog { get; set; } = false;
 
     [ObservableProperty]
     public partial string SearchValue { get; set; } = string.Empty;
@@ -60,6 +64,39 @@ public partial class SupplierViewModel : ViewModelBase
     public async Task Search()
     {
         await LoadSuppliers();
+    }
+
+    [RelayCommand]
+    private async Task Delete(int id)
+    {
+        try
+        {
+            _supplierId = id;
+            ShowDialog = true;
+        }
+        catch (Exception ex)
+        {
+            Console.Write(ex.Message);
+        }
+    }
+
+    [RelayCommand]
+    private async Task Confirm()
+    {
+        ShowDialog = false;
+        var supplier = await _repo!.FindByIdAsync(_supplierId);
+        if (supplier is not null)
+        {
+            _repo!.Delete(supplier);
+            await _repo!.SaveAllAsync();
+            await LoadSuppliers();
+        }
+    }
+
+    [RelayCommand]
+    private void Cancel()
+    {
+        ShowDialog = false;
     }
 
 

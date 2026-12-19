@@ -33,8 +33,5 @@ public class ContactPersonConfiguration : IEntityTypeConfiguration<ContactPerson
             .HasColumnName("phone")
             .HasMaxLength(15)
             .IsRequired();
-
-        builder.Property(x => x.AddressId)
-            .HasColumnName("addressId");
     }
 }

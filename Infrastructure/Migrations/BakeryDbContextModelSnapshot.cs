@@ -21,21 +21,6 @@ namespace Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("AddressSupplier", b =>
-                {
-                    b.Property<int>("AddressesId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("SuppliersId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("AddressesId", "SuppliersId");
-
-                    b.HasIndex("SuppliersId");
-
-                    b.ToTable("AddressSupplier");
-                });
-
             modelBuilder.Entity("Core.Entities.Address", b =>
                 {
                     b.Property<int>("Id")
@@ -94,10 +79,6 @@ namespace Infrastructure.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("AddressId")
-                        .HasColumnType("integer")
-                        .HasColumnName("addressId");
-
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasMaxLength(128)
@@ -123,8 +104,6 @@ namespace Infrastructure.Migrations
                         .HasColumnName("phone");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("AddressId");
 
                     b.HasIndex("Email")
                         .IsUnique();
@@ -209,6 +188,14 @@ namespace Infrastructure.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("AddressId")
+                        .HasColumnType("integer")
+                        .HasColumnName("addressId");
+
+                    b.Property<int>("ContactPersonId")
+                        .HasColumnType("integer")
+                        .HasColumnName("contactPersonId");
+
                     b.Property<string>("SupplierName")
                         .IsRequired()
                         .HasColumnType("VARCHAR(80)")
@@ -216,25 +203,14 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AddressId");
+
+                    b.HasIndex("ContactPersonId");
+
                     b.HasIndex("SupplierName")
                         .IsUnique();
 
                     b.ToTable("suppliers", (string)null);
-                });
-
-            modelBuilder.Entity("AddressSupplier", b =>
-                {
-                    b.HasOne("Core.Entities.Address", null)
-                        .WithMany()
-                        .HasForeignKey("AddressesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Core.Entities.Supplier", null)
-                        .WithMany()
-                        .HasForeignKey("SuppliersId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("Core.Entities.Address", b =>
@@ -242,21 +218,10 @@ namespace Infrastructure.Migrations
                     b.HasOne("Core.Entities.PostalCode", "PostalCode")
                         .WithMany("Addresses")
                         .HasForeignKey("PostalCodeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("PostalCode");
-                });
-
-            modelBuilder.Entity("Core.Entities.ContactPerson", b =>
-                {
-                    b.HasOne("Core.Entities.Address", "Address")
-                        .WithMany()
-                        .HasForeignKey("AddressId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Address");
                 });
 
             modelBuilder.Entity("Core.Entities.Ingredient", b =>
@@ -264,7 +229,7 @@ namespace Infrastructure.Migrations
                     b.HasOne("Core.Entities.Supplier", "Supplier")
                         .WithMany("Ingredients")
                         .HasForeignKey("SupplierId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.SetNull)
                         .IsRequired();
 
                     b.Navigation("Supplier");
@@ -275,10 +240,29 @@ namespace Infrastructure.Migrations
                     b.HasOne("Core.Entities.City", "City")
                         .WithMany("PostalCodes")
                         .HasForeignKey("CityId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("City");
+                });
+
+            modelBuilder.Entity("Core.Entities.Supplier", b =>
+                {
+                    b.HasOne("Core.Entities.Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Core.Entities.ContactPerson", "ContactPerson")
+                        .WithMany()
+                        .HasForeignKey("ContactPersonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Address");
+
+                    b.Navigation("ContactPerson");
                 });
 
             modelBuilder.Entity("Core.Entities.City", b =>

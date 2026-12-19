@@ -21,5 +21,9 @@ public class AddressConfiguration : IEntityTypeConfiguration<Address>
         builder.Property(x => x.PostalCodeId)
             .HasColumnName("postalCodeId");
 
+        builder.HasOne(x => x.PostalCode)
+                .WithMany(x => x.Addresses)
+                .HasForeignKey(x => x.PostalCodeId)
+                .OnDelete(DeleteBehavior.Restrict);
     }
 }

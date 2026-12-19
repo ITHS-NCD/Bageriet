@@ -28,6 +28,11 @@ public class IngredientConfiguration : IEntityTypeConfiguration<Ingredient>
             .HasColumnName("kgPrice")
             .HasPrecision(18, 2);
 
+        builder.HasOne(x => x.Supplier)
+            .WithMany(x => x.Ingredients)
+            .HasForeignKey(x => x.SupplierId)
+            .OnDelete(DeleteBehavior.SetNull);
+
         // builder.ToTable(x => x.HasCheckConstraint(
         //     "CK_IngredientPrice_NonNegative",
         //     "kgprice >= 0"

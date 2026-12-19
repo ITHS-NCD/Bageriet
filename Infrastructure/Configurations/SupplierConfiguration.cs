@@ -21,5 +21,21 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
 
         builder.Property(i => i.Id)
             .HasColumnName("id");
+
+        builder.Property(x => x.ContactPersonId)
+            .HasColumnName("contactPersonId");
+
+        builder.Property(x => x.AddressId)
+            .HasColumnName("addressId");
+
+        // builder.HasOne(x => x.ContactPerson)
+        //         .WithOne(x => x.Supplier)
+        //         .HasForeignKey<Supplier>(x => x.ContactPersonId)
+        //         .OnDelete(DeleteBehavior.Restrict);
+
+        // builder.HasOne(x => x.Address)
+        //         .WithOne(x => x.Supplier)
+        //         .HasForeignKey<Supplier>(x => x.AddressId)
+        //         .OnDelete(DeleteBehavior.Restrict);
     }
 }

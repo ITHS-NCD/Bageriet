@@ -10,7 +10,11 @@ public static class SupplierMapping
         return new SupplierListDto
         {
             Id = supplier.Id,
-            SupplierName = supplier.SupplierName
+            SupplierName = supplier.SupplierName,
+            FirstName = supplier.ContactPerson.FirstName,
+            LastName = supplier.ContactPerson.LastName,
+            Email = supplier.ContactPerson.Email,
+            Phone = supplier.ContactPerson.Phone
         };
     }
 }
