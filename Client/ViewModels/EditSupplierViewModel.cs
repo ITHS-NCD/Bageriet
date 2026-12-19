@@ -10,7 +10,7 @@ namespace Client.ViewModels;
 public partial class EditSupplierViewModel : ViewModelBase
 {
     private readonly IGenericRepository<Supplier> _repo;
-    private readonly int _id;
+    private int _id;
 
     [ObservableProperty]
     public partial DetailedSupplierDto? Supplier { get; set; }
@@ -36,21 +36,22 @@ public partial class EditSupplierViewModel : ViewModelBase
     // [ObservableProperty]
     // public partial string City { get; set; } = string.Empty;
 
-    public EditSupplierViewModel()
-    {
-        PageTitle = "Uppdatera leverantör";
-    }
+    // public EditSupplierViewModel()
+    // {
+    //     PageTitle = "Uppdatera leverantör";
+    // }
 
-    public EditSupplierViewModel(IGenericRepository<Supplier> repo, int id)
+    public EditSupplierViewModel(IGenericRepository<Supplier> repo)
     {
         _repo = repo;
-        _id = id;
+        // _id = id;
         PageTitle = "Uppdatera leverantör";
-        Init();
+        // Init();
     }
 
-    private async void Init()
+    public async void Init(int id)
     {
+        _id = id;
         await GetSupplier();
     }
 
