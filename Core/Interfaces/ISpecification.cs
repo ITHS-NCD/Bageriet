@@ -6,6 +6,6 @@ public interface ISpecification<T>
 {
     Expression<Func<T, bool>>? Predicate { get; }
     Expression<Func<T, object>>? OrderByAscending { get; }
-    List<Expression<Func<T, object>>> Includes { get; }
+    List<Expression<Func<T, object?>>> Includes { get; }
     List<string> ThenIncludes { get; }
 }

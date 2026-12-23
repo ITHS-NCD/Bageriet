@@ -18,17 +18,21 @@ public static class ServiceCollectionExtensions
         collection.AddTransient<IngredientViewModel>();
         collection.AddTransient<SupplierViewModel>();
         collection.AddTransient<EditSupplierViewModel>();
+        collection.AddTransient<EditIngredientViewModel>();
         collection.AddTransient<AddSupplierViewModel>();
+        collection.AddTransient<AddIngredientViewModel>();
         collection.AddSingleton<IPageViewFactory, PageViewFactory>();
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
-        collection.AddSingleton<Func<PageViewsEnum, ViewModelBase>>(c => name => name switch
+        collection.AddSingleton<Func<PageViewsEnum, ViewModelBase>>(x => name => name switch
         {
-            PageViewsEnum.Home => c.GetRequiredService<HomeViewModel>(),
-            PageViewsEnum.Supplier => c.GetRequiredService<SupplierViewModel>(),
-            PageViewsEnum.Ingredient => c.GetRequiredService<IngredientViewModel>(),
-            PageViewsEnum.AddSupplier => c.GetRequiredService<AddSupplierViewModel>(),
-            PageViewsEnum.EditSupplier => c.GetRequiredService<EditSupplierViewModel>(),
+            PageViewsEnum.Home => x.GetRequiredService<HomeViewModel>(),
+            PageViewsEnum.Supplier => x.GetRequiredService<SupplierViewModel>(),
+            PageViewsEnum.Ingredient => x.GetRequiredService<IngredientViewModel>(),
+            PageViewsEnum.AddSupplier => x.GetRequiredService<AddSupplierViewModel>(),
+            PageViewsEnum.AddIngredient => x.GetRequiredService<AddIngredientViewModel>(),
+            PageViewsEnum.EditSupplier => x.GetRequiredService<EditSupplierViewModel>(),
+            PageViewsEnum.EditIngredient => x.GetRequiredService<EditIngredientViewModel>(),
             _ => throw new InvalidOperationException()
         });
 

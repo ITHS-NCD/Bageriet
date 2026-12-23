@@ -155,3 +155,59 @@ INSERT INTO suppliers(
     5
 );
 
+INSERT INTO ingredients(
+    "itemNumber",
+    "ingredientName",
+    "kgPrice",
+    "SupplierId"
+)VALUES(
+    'ING-001',
+    'Vetemjöl',
+    20,
+    1
+),(
+    'ING-002',
+    'Jäst',
+    180,
+    1
+),(
+    'ING-003',
+    'Strösocker',
+    15,
+    2
+),(
+    'ING-004',
+    'Floursocker',
+    17,
+    2
+),(
+    'ING-005',
+    'Bakpulver',
+    500,
+    3
+),(
+    'ING-006',
+    'Vaniljsocker',
+    500,
+    3
+),(
+    'ING-007',
+    'Salt',
+    5,
+    4
+),(
+    'ING-008',
+    'Ägg',
+    30,
+    4
+),(
+    'ING-009',
+    'Smör',
+    90,
+    5
+),(
+    'ING-010',
+    'Vispgrädde',
+    30,
+    5
+);

@@ -35,7 +35,7 @@ public partial class App : Application
         collection.AddDbContext<BakeryDbContext>(options =>
         {
             options.UseNpgsql(connectionString);
-            options.LogTo(Console.WriteLine, LogLevel.Information);
+            // options.LogTo(Console.WriteLine, LogLevel.Information);
         });
 
         var serviceProvider = collection.BuildServiceProvider();

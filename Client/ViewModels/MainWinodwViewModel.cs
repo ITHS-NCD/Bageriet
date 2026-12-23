@@ -30,6 +30,9 @@ public partial class MainWindowViewModel : ViewModelBase
     public void GoToAddSupplier() => CurrentView = _pageViewFactory.LoadPageViewModel(Enums.PageViewsEnum.AddSupplier);
 
     [RelayCommand]
+    public void GoToAddIngredient() => CurrentView = _pageViewFactory.LoadPageViewModel(Enums.PageViewsEnum.AddIngredient);
+
+    [RelayCommand]
     public void GoToEditSupplier(int id)
     {
         CurrentView = _pageViewFactory.LoadPageViewModel(Enums.PageViewsEnum.EditSupplier);
@@ -37,7 +40,11 @@ public partial class MainWindowViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    public void GoToEditIngredient(int id) => CurrentView = _pageViewFactory.LoadPageViewModel(Enums.PageViewsEnum.EditIngredient, id);
+    public void GoToEditIngredient(int id)
+    {
+        CurrentView = _pageViewFactory.LoadPageViewModel(Enums.PageViewsEnum.EditIngredient);
+        ((EditIngredientViewModel)CurrentView).Init(id);
+    }
 
 
 }

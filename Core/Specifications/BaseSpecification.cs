@@ -11,11 +11,11 @@ public class BaseSpecification<T>(Expression<Func<T, bool>>? predicate) : ISpeci
 
     public Expression<Func<T, object>>? OrderByAscending { get; private set; }
 
-    public List<Expression<Func<T, object>>> Includes { get; } = [];
+    public List<Expression<Func<T, object?>>> Includes { get; } = [];
 
     public List<string> ThenIncludes { get; } = [];
 
-    protected void AddInclude(Expression<Func<T, object>> expression)
+    protected void AddInclude(Expression<Func<T, object?>> expression)
     {
         Includes.Add(expression);
     }

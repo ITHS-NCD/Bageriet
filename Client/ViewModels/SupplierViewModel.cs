@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using Client.DTOs;
@@ -22,9 +21,19 @@ public partial class SupplierViewModel : ViewModelBase
     public partial bool ShowDialog { get; set; } = false;
 
     [ObservableProperty]
+    public partial bool ShowAddress { get; set; } = false;
+
+    [ObservableProperty]
     public partial string SearchValue { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string SupplierName { get; set; } = string.Empty;
+
     [ObservableProperty]
     public partial ObservableCollection<SupplierListDto> Suppliers { get; set; } = [];
+
+    [ObservableProperty]
+    public partial AddressListDto? Address { get; set; }
 
 
     public SupplierViewModel()
@@ -50,7 +59,7 @@ public partial class SupplierViewModel : ViewModelBase
         {
             if (_repo is not null)
             {
-                var entities = await _repo.ListAllAsync(new SupplierSpecification(null, null));
+                var entities = await _repo.ListAllAsync(new SupplierSpecification(SearchValue, null));
                 Suppliers = new ObservableCollection<SupplierListDto>(entities.Select(s => s.MapTo()).ToList());
             }
         }
@@ -81,6 +90,24 @@ public partial class SupplierViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    private async Task ShowAddresses(int id)
+    {
+        var entity = await _repo!.FindByIdAsync(id);
+        if (entity is not null)
+        {
+            SupplierName = $"Adress för kund {entity.SupplierName}";
+            Address = new()
+            {
+                Address = entity.Address.AddressLine,
+                PostalCode = entity.Address.PostalCode.Code,
+                City = entity.Address.PostalCode.City.Name
+            };
+
+        }
+        ShowAddress = true;
+    }
+
+    [RelayCommand]
     private async Task Confirm()
     {
         ShowDialog = false;
@@ -97,6 +124,7 @@ public partial class SupplierViewModel : ViewModelBase
     private void Cancel()
     {
         ShowDialog = false;
+        ShowAddress = false;
     }
 
 

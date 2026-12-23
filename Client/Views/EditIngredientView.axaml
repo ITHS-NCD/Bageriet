@@ -2,7 +2,57 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Client.EditIngredientView">
-  Welcome to Avalonia!
+             x:Class="Client.Views.EditIngredientView"
+             x:DataType="vm:EditIngredientViewModel">
+
+            <Design.DataContext><vm:EditIngredientViewModel/></Design.DataContext>
+
+            <StackPanel>
+              <TextBlock Classes="pageTitle" Text="{Binding PageTitle}" />
+              <Border HorizontalAlignment="Center" VerticalAlignment="Center" BorderBrush="white" BorderThickness="0" Padding="0 30" >
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="20">
+                    <Grid
+                      RowSpacing="10"
+                      ColumnSpacing="10"
+                      ColumnDefinitions="300,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto"
+                      ShowGridLines="False">
+
+                      <Label Classes="form" Grid.Row="0" HorizontalAlignment="Right" Content="Artikelnummer" />
+                      <Label Classes="form" Grid.Row="1" HorizontalAlignment="Right" Content="Ingrediens" />
+                      <Label Classes="form" Grid.Row="2" HorizontalAlignment="Right" Content="Kilopris" />
+                      <Label Classes="form" Grid.Row="3" HorizontalAlignment="Right" Content="Leverantör" />
+
+                      <TextBox Classes="form" Text="{Binding Ingredient.ItemNumber}" Grid.Column="1" Grid.Row="0" HorizontalAlignment="Left" MinWidth="300" />
+                      <TextBox Classes="form" Text="{Binding Ingredient.IngredientName}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" MinWidth="300" />
+                      <TextBox Classes="form" Text="{Binding Ingredient.KgPrice}" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" MinWidth="300" />
+                      <ComboBox Classes="form" ItemsSource="{Binding Suppliers}" SelectedItem="{Binding SelectedSupplier}" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left" MinWidth="300" >
+                        <ComboBox.ItemTemplate>
+                          <DataTemplate>
+                            <TextBlock Text="{Binding SupplierName}" />
+                          </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                      </ComboBox>
+                    </Grid>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+              <StackPanel Spacing="20" Margin="0 30 0 0" Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Classes="form" Command="{Binding SaveCommand}">
+                  <StackPanel Orientation="Horizontal">
+                    <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe248;" />
+                    <Label Content="Spara" />
+                  </StackPanel>
+                </Button>
+                <Button Classes="form" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToIngredientsCommand}">
+                  <StackPanel Orientation="Horizontal">
+                    <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe08a;" />
+                    <Label Content="Avbryt" />
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+            </StackPanel>
 </UserControl>

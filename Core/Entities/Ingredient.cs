@@ -6,5 +6,5 @@ public class Ingredient : BaseEntity
     public required string IngredientName { get; set; }
     public int KgPrice { get; set; }
     public int SupplierId { get; set; }
-    public required Supplier Supplier { get; set; }
+    public Supplier? Supplier { get; set; }
 }

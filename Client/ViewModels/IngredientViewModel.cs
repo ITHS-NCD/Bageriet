@@ -17,6 +17,10 @@ namespace Client.ViewModels;
 public partial class IngredientViewModel : ViewModelBase
 {
     private readonly IGenericRepository<Ingredient>? _repo;
+    private int _ingredientId;
+
+    [ObservableProperty]
+    public partial bool ShowDialog { get; set; } = false;
 
     [ObservableProperty]
     public partial string SearchValue { get; set; } = string.Empty;
@@ -47,7 +51,7 @@ public partial class IngredientViewModel : ViewModelBase
         {
             try
             {
-                var entities = await _repo.ListAllAsync(new IngredientSpecification());
+                var entities = await _repo.ListAllAsync(new IngredientSpecification(SearchValue, null));
                 Ingredients = new ObservableCollection<IngredientListDto>(entities.Select(i => i.MapTo()).ToList());
             }
             catch (Exception ex)
@@ -61,5 +65,38 @@ public partial class IngredientViewModel : ViewModelBase
     public async Task Search()
     {
         await LoadIngredients();
+    }
+
+    [RelayCommand]
+    private async Task Delete(int id)
+    {
+        try
+        {
+            _ingredientId = id;
+            ShowDialog = true;
+        }
+        catch (Exception ex)
+        {
+            Console.Write(ex.Message);
+        }
+    }
+
+    [RelayCommand]
+    private async Task Confirm()
+    {
+        ShowDialog = false;
+        var ingredient = await _repo!.FindByIdAsync(_ingredientId);
+        if (ingredient is not null)
+        {
+            _repo!.Delete(ingredient);
+            await _repo!.SaveAllAsync();
+            await LoadIngredients();
+        }
+    }
+
+    [RelayCommand]
+    private void Cancel()
+    {
+        ShowDialog = false;
     }
 }

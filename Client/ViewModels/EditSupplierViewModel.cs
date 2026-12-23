@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using Client.DTOs;
+using Client.Extensions;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Core.Entities;
@@ -13,7 +14,7 @@ public partial class EditSupplierViewModel : ViewModelBase
     private int _id;
 
     [ObservableProperty]
-    public partial DetailedSupplierDto? Supplier { get; set; }
+    public partial SupplierListDto? Supplier { get; set; }
 
     // [ObservableProperty]
     // public partial string FirstName { get; set; } = string.Empty;
@@ -61,18 +62,8 @@ public partial class EditSupplierViewModel : ViewModelBase
 
         if (entity is not null)
         {
-            Supplier = new DetailedSupplierDto()
-            {
-                Id = entity.Id,
-                SupplierName = entity.SupplierName,
-                FirstName = entity.ContactPerson.FirstName,
-                LastName = entity.ContactPerson.LastName,
-                Email = entity.ContactPerson.Email,
-                Phone = entity.ContactPerson.Phone,
-                Address = entity.Address.AddressLine,
-                PostalCode = entity.Address.PostalCode.Code,
-                City = entity.Address.PostalCode.City.Name
-            };
+            var supplier = entity.MapTo();
+            Supplier = supplier;
         }
     }
 

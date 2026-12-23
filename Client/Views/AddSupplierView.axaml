@@ -10,46 +10,46 @@
              <Design.DataContext><vm:AddSupplierViewModel/></Design.DataContext>
              
             <StackPanel>
-    <TextBlock Classes="pageTitle" Text="{Binding PageTitle}" />
+              <TextBlock Classes="pageTitle" Text="{Binding PageTitle}" />
 
-    <Border HorizontalAlignment="Center" Padding="0 30" BorderBrush="White" BorderThickness="0">
-      <StackPanel>
-        <Grid RowSpacing="10" ColumnSpacing="10" ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ShowGridLines="False">
-          <Label Classes="form" HorizontalAlignment="Right" Content="Leverantör"/>
-          <Label Classes="form" Grid.Row="1" HorizontalAlignment="Right" Content="Förnamn"/>
-          <Label Classes="form" Grid.Row="2" HorizontalAlignment="Right" Content="Efternamn"/>
-          <Label Classes="form" Grid.Row="3" HorizontalAlignment="Right" Content="Epost"/>
-          <Label Classes="form" Grid.Row="4" HorizontalAlignment="Right" Content="Telefon"/>
-          <Label Classes="form" Grid.Row="5" HorizontalAlignment="Right" Content="Address"/>
-          <Label Classes="form" Grid.Row="6" HorizontalAlignment="Right" Content="Postnummer"/>
-          <Label Classes="form" Grid.Row="7" HorizontalAlignment="Right" Content="Stad"/>
+              <Border HorizontalAlignment="Center" Padding="0 30" BorderBrush="White" BorderThickness="0">
+                <StackPanel>
+                  <Grid RowSpacing="10" ColumnSpacing="10" ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ShowGridLines="False">
+                    <Label Classes="form" HorizontalAlignment="Right" Content="Leverantör"/>
+                    <Label Classes="form" Grid.Row="1" HorizontalAlignment="Right" Content="Förnamn"/>
+                    <Label Classes="form" Grid.Row="2" HorizontalAlignment="Right" Content="Efternamn"/>
+                    <Label Classes="form" Grid.Row="3" HorizontalAlignment="Right" Content="Epost"/>
+                    <Label Classes="form" Grid.Row="4" HorizontalAlignment="Right" Content="Telefon"/>
+                    <Label Classes="form" Grid.Row="5" HorizontalAlignment="Right" Content="Address"/>
+                    <Label Classes="form" Grid.Row="6" HorizontalAlignment="Right" Content="Postnummer"/>
+                    <Label Classes="form" Grid.Row="7" HorizontalAlignment="Right" Content="Stad"/>
 
-          <TextBox Text="{Binding SupplierName}" Grid.Column="1" HorizontalAlignment="Left" />
-          <TextBox Text="{Binding FirstName}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" />
-          <TextBox Text="{Binding LastName}" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" />
-          <TextBox Text="{Binding Email}" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left" />
-          <TextBox Text="{Binding Phone}" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Left" />
-          <TextBox Text="{Binding AddressLine}" Grid.Column="1" Grid.Row="5" HorizontalAlignment="Left" />
-          <TextBox Text="{Binding PostalCode}" Grid.Column="1" Grid.Row="6" HorizontalAlignment="Left" />
-          <TextBox Text="{Binding City}" Grid.Column="1" Grid.Row="7" HorizontalAlignment="Left" />
-        </Grid>
-        <StackPanel Spacing="20" Margin="0 30 0 0" Orientation="Horizontal" HorizontalAlignment="Center">
-          <Button Classes="form" Command="{Binding SaveCommand}">
-            <StackPanel Orientation="Horizontal">
-              <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe248;" />
-              <Label Content="Spara" />
+                    <TextBox Text="{Binding SupplierName}" Grid.Column="1" HorizontalAlignment="Left" />
+                    <TextBox Text="{Binding FirstName}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" />
+                    <TextBox Text="{Binding LastName}" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" />
+                    <TextBox Text="{Binding Email}" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left" />
+                    <TextBox Text="{Binding Phone}" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Left" />
+                    <TextBox Text="{Binding AddressLine}" Grid.Column="1" Grid.Row="5" HorizontalAlignment="Left" />
+                    <TextBox Text="{Binding PostalCode}" Grid.Column="1" Grid.Row="6" HorizontalAlignment="Left" />
+                    <TextBox Text="{Binding City}" Grid.Column="1" Grid.Row="7" HorizontalAlignment="Left" />
+                  </Grid>
+                  <StackPanel Spacing="20" Margin="0 30 0 0" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Classes="form" Command="{Binding SaveCommand}">
+                      <StackPanel Orientation="Horizontal">
+                        <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe248;" />
+                        <Label Content="Spara" />
+                      </StackPanel>
+                    </Button>
+                    <Button Classes="form" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToSuppliersCommand}">
+                      <StackPanel Orientation="Horizontal">
+                        <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe08a;" />
+                        <Label Content="Avbryt" />
+                      </StackPanel>
+                    </Button>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+
             </StackPanel>
-          </Button>
-          <Button Classes="form" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).GoToSuppliersCommand}">
-            <StackPanel Orientation="Horizontal">
-              <Label Padding="5" FontFamily="{DynamicResource IconFont}" Content="&#xe08a;" />
-              <Label Content="Avbryt" />
-            </StackPanel>
-          </Button>
-        </StackPanel>
-      </StackPanel>
-    </Border>
-
-  </StackPanel>
 
 </UserControl>

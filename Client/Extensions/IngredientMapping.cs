@@ -13,7 +13,27 @@ public static class IngredientMapping
             ItemNumber = ingredient.ItemNumber,
             IngredientName = ingredient.IngredientName,
             KgPrice = ingredient.KgPrice,
-            Supplier = ingredient.Supplier.SupplierName
+            Supplier = ingredient.Supplier is null ? "Saknas" : ingredient.Supplier.SupplierName
         };
     }
+
+    // public static Ingredient MapFrom(this IngredientListDto ingredientListDto)
+    // {
+    //     return new Ingredient
+    //     {
+    //         Id = ingredientListDto.Id,
+    //         IngredientName = ingredientListDto.IngredientName,
+    //         ItemNumber = ingredientListDto.ItemNumber,
+    //         KgPrice = ingredientListDto.KgPrice,
+    //         Supplier = new()
+    //         {
+    //             SupplierName = ingredientListDto.Supplier,
+    //             Address = new()
+    //             {
+    //                 AddressLine = ingredientListDto.s
+    //             }
+    //         }
+
+    //     };
+    // }
 }
