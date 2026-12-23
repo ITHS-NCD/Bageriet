@@ -58,5 +58,16 @@ public class SeedData
             context.SaveChanges();
         }
 
+        if (!context.Suppliers.Any())
+        {
+            var data = File.ReadAllText("../Infrastructure/Data/TestData/suppliers.json");
+            var suppliers = JsonSerializer.Deserialize<List<Supplier>>(data, options);
+
+            if (suppliers is null) return;
+
+            context.Suppliers.AddRange(suppliers);
+            context.SaveChanges();
+        }
+
     }
 }

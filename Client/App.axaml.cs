@@ -42,7 +42,7 @@ public partial class App : Application
         var vm = serviceProvider.GetRequiredService<MainWindowViewModel>();
 
 
-        // var context = serviceProvider.GetRequiredService<BakeryDbContext>();
+        var context = serviceProvider.GetRequiredService<BakeryDbContext>();
 
         // try
         // {

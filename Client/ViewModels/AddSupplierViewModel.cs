@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -42,35 +43,42 @@ public partial class AddSupplierViewModel : ViewModelBase
     [RelayCommand]
     private async Task Save()
     {
-        Supplier supplier = new()
+        try
         {
-            SupplierName = SupplierName,
-            ContactPerson = new ContactPerson()
+            Supplier supplier = new()
             {
-                FirstName = FirstName,
-                LastName = LastName,
-                Email = Email,
-                Phone = Phone
-            },
-            Address = new Address
-            {
-                AddressLine = AddressLine,
-                PostalCode = new PostalCode()
+                SupplierName = SupplierName,
+                ContactPerson = new ContactPerson()
                 {
-                    Code = PostalCode,
-                    City = new City()
+                    FirstName = FirstName,
+                    LastName = LastName,
+                    Email = Email,
+                    Phone = Phone
+                },
+                Address = new Address()
+                {
+                    AddressLine = AddressLine,
+                    PostalCode = new PostalCode()
                     {
-                        Name = City
+                        Code = PostalCode,
+                        City = new City()
+                        {
+                            Name = City
+                        }
                     }
                 }
-            }
+            };
 
-        };
+            _repo.Add(supplier);
+            await _repo.SaveAllAsync();
 
-        _repo.Add(supplier);
-        await _repo.SaveAllAsync();
+            ClearData();
 
-        ClearData();
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(ex.Message);
+        }
     }
 
     private void ClearData()

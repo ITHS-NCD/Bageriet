@@ -19,7 +19,8 @@ public class IngredientSpecification : BaseSpecification<Ingredient>
                 break;
         }
 
-        AddInclude(x => x.Supplier);
+        AddInclude(x => x.Supplier!.ContactPerson);
+        AddInclude(x => x.Supplier!.Address.PostalCode.City);
         // AddInclude("Supplier,ContactPerson");
         // AddInclude("Supplier.Address.PostalCode.City");
     }

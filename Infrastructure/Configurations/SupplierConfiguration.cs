@@ -1,3 +1,4 @@
+using System.Security.Cryptography.X509Certificates;
 using Core.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -28,14 +29,14 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
         builder.Property(x => x.AddressId)
             .HasColumnName("addressId");
 
-        // builder.HasOne(x => x.ContactPerson)
-        //         .WithOne(x => x.Supplier)
-        //         .HasForeignKey<Supplier>(x => x.ContactPersonId)
-        //         .OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.ContactPerson)
+                .WithOne()
+                .HasForeignKey<Supplier>(x => x.ContactPersonId)
+                .OnDelete(DeleteBehavior.Restrict);
 
-        // builder.HasOne(x => x.Address)
-        //         .WithOne(x => x.Supplier)
-        //         .HasForeignKey<Supplier>(x => x.AddressId)
-        //         .OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.Address)
+                .WithOne()
+                .HasForeignKey<Supplier>(x => x.AddressId)
+                .OnDelete(DeleteBehavior.Restrict);
     }
 }

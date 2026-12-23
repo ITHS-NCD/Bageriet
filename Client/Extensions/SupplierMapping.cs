@@ -39,10 +39,13 @@ public static class SupplierMapping
         }
     }
 
+
+
     public static Supplier MapFrom(this SupplierListDto supplierListDto)
     {
         return new Supplier
         {
+            Id = supplierListDto.Id,
             SupplierName = supplierListDto.SupplierName,
             Address = new()
             {

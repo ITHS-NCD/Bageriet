@@ -24,14 +24,14 @@
                     <Label Classes="form" Grid.Row="6" HorizontalAlignment="Right" Content="Postnummer"/>
                     <Label Classes="form" Grid.Row="7" HorizontalAlignment="Right" Content="Stad"/>
 
-                    <TextBox Text="{Binding SupplierName}" Grid.Column="1" HorizontalAlignment="Left" />
-                    <TextBox Text="{Binding FirstName}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" />
-                    <TextBox Text="{Binding LastName}" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" />
-                    <TextBox Text="{Binding Email}" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left" />
-                    <TextBox Text="{Binding Phone}" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Left" />
-                    <TextBox Text="{Binding AddressLine}" Grid.Column="1" Grid.Row="5" HorizontalAlignment="Left" />
-                    <TextBox Text="{Binding PostalCode}" Grid.Column="1" Grid.Row="6" HorizontalAlignment="Left" />
-                    <TextBox Text="{Binding City}" Grid.Column="1" Grid.Row="7" HorizontalAlignment="Left" />
+                    <TextBox Text="{Binding SupplierName}" Grid.Column="1" HorizontalAlignment="Left" MinWidth="400" />
+                    <TextBox Text="{Binding FirstName}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" MinWidth="400" />
+                    <TextBox Text="{Binding LastName}" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" MinWidth="400" />
+                    <TextBox Text="{Binding Email}" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left" MinWidth="400" />
+                    <TextBox Text="{Binding Phone}" Grid.Column="1" Grid.Row="4" HorizontalAlignment="Left" MinWidth="400" />
+                    <TextBox Text="{Binding AddressLine}" Grid.Column="1" Grid.Row="5" HorizontalAlignment="Left" MinWidth="400" />
+                    <TextBox Text="{Binding PostalCode}" Grid.Column="1" Grid.Row="6" HorizontalAlignment="Left" MinWidth="400" />
+                    <TextBox Text="{Binding City}" Grid.Column="1" Grid.Row="7" HorizontalAlignment="Left" MinWidth="400" />
                   </Grid>
                   <StackPanel Spacing="20" Margin="0 30 0 0" Orientation="Horizontal" HorizontalAlignment="Center">
                     <Button Classes="form" Command="{Binding SaveCommand}">

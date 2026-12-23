@@ -1,47 +1,38 @@
 [
   {
-    "id": 1,
     "addressLine": "Avenyn 10",
-    "postalCodeId": 1
+    "postalCode": 1
   },
   {
-    "id": 2,
     "addressLine": "Kungsportsplatsen 2",
-    "postalCodeId": 1
+    "postalCode": 1
   },
   {
-    "id": 3,
     "addressLine": "Vasagatan 15",
-    "postalCodeId": 2
+    "postalCode": 2
   },
   {
-    "id": 4,
     "addressLine": "Drottninggatan 25",
-    "postalCodeId": 4
+    "postalCode": 4
   },
   {
-    "id": 5,
     "addressLine": "Sveavägen 45",
-    "postalCodeId": 5
+    "postalCode": 5
   },
   {
-    "id": 6,
     "addressLine": "Götgatan 30",
-    "postalCodeId": 6
+    "postalCode": 6
   },
   {
-    "id": 7,
     "addressLine": "Södra Förstadsgatan 10",
-    "postalCodeId": 7
+    "postalCode": 7
   },
   {
-    "id": 8,
     "addressLine": "Lilla Torg 5",
-    "postalCodeId": 8
+    "postalCode": 8
   },
   {
-    "id": 9,
     "addressLine": "Ribersborgsvägen 20",
-    "postalCodeId": 9
+    "postalCode": 9
   }
 ]

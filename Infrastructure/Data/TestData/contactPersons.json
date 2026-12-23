@@ -1,74 +1,56 @@
 [
   {
-    "id": 1,
     "firstName": "Johan",
     "lastName": "Andersson",
     "email": "johan.andersson@mail.com",
-    "phone": "0701234567",
-    "addressId": 1
+    "phone": "0701234567"
   },
   {
-    "id": 2,
     "firstName": "Emma",
     "lastName": "Karlsson",
     "email": "emma.karlsson@mail.com",
-    "phone": "0702345678",
-    "addressId": 2
+    "phone": "0702345678"
   },
   {
-    "id": 3,
     "firstName": "Erik",
     "lastName": "Johansson",
     "email": "erik.johansson@mail.com",
-    "phone": "0703456789",
-    "addressId": 3
+    "phone": "0703456789"
   },
   {
-    "id": 4,
     "firstName": "Sara",
     "lastName": "Nilsson",
     "email": "sara.nilsson@mail.com",
-    "phone": "0704567890",
-    "addressId": 4
+    "phone": "0704567890"
   },
   {
-    "id": 5,
     "firstName": "Marcus",
     "lastName": "Larsson",
     "email": "marcus.larsson@mail.com",
-    "phone": "0705678901",
-    "addressId": 5
+    "phone": "0705678901"
   },
   {
-    "id": 6,
     "firstName": "Anna",
     "lastName": "Eriksson",
     "email": "anna.eriksson@mail.com",
-    "phone": "0706789012",
-    "addressId": 6
+    "phone": "0706789012"
   },
   {
-    "id": 7,
     "firstName": "Oscar",
     "lastName": "Persson",
     "email": "oscar.persson@mail.com",
-    "phone": "0707890123",
-    "addressId": 7
+    "phone": "0707890123"
   },
   {
-    "id": 8,
     "firstName": "Maja",
     "lastName": "Svensson",
     "email": "maja.svensson@mail.com",
-    "phone": "0708901234",
-    "addressId": 8
+    "phone": "0708901234"
   },
   {
-    "id": 9,
     "firstName": "Daniel",
     "lastName": "Gustafsson",
     "email": "daniel.gustafsson@mail.com",
-    "phone": "0709012345",
-    "addressId": 9
+    "phone": "0709012345"
   }
 ]

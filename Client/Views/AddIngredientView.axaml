@@ -14,23 +14,24 @@
 
               <Border HorizontalAlignment="Center" Padding="0 30" BorderBrush="White" BorderThickness="0">
                 <StackPanel>
-                  <Grid RowSpacing="10" ColumnSpacing="10" ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto" ShowGridLines="False">
+                  <Grid RowSpacing="10" ColumnSpacing="10" ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ShowGridLines="False">
                     <Label Classes="form" HorizontalAlignment="Right" Content="Ingrediens"/>
                     <Label Classes="form" Grid.Row="1" HorizontalAlignment="Right" Content="Artikelnummer"/>
                     <Label Classes="form" Grid.Row="2" HorizontalAlignment="Right" Content="Kilopris"/>
                     <Label Classes="form" Grid.Row="3" HorizontalAlignment="Right" Content="Leverantör"/>
 
-                    <TextBox Text="{Binding IngredientName}" Grid.Column="1" HorizontalAlignment="Left" />
-                    <TextBox Text="{Binding ItemNumber}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" />
-                    <TextBox Text="{Binding KgPrice}" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" />
+                    <TextBox Text="{Binding IngredientName}" Grid.Column="1" HorizontalAlignment="Left" MinWidth="300" />
+                    <TextBox Text="{Binding ItemNumber}" Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left" MinWidth="300" />
+                    <TextBox Text="{Binding KgPrice}" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" MinWidth="300" />
                     <ComboBox Classes="form" ItemsSource="{Binding Suppliers}" SelectedItem="{Binding SelectedSupplier}" Grid.Column="1" Grid.Row="3" HorizontalAlignment="Left" MinWidth="300" >
-                        <ComboBox.ItemTemplate>
-                          <DataTemplate>
-                            <TextBlock Text="{Binding SupplierName}" />
-                          </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                      </ComboBox>
+                      <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                          <TextBlock Text="{Binding SupplierName}" />
+                        </DataTemplate>
+                      </ComboBox.ItemTemplate>
+                    </ComboBox>
                   </Grid>
+                  <Label Classes="emptyMessage" Content="Måste lägga till en leverantör för att lägga till en ingrediens" Grid.Column="1" Grid.Row="4" IsVisible="{Binding EmptyMessage}" />
                   <StackPanel Spacing="20" Margin="0 30 0 0" Orientation="Horizontal" HorizontalAlignment="Center">
                     <Button Classes="form" Command="{Binding SaveCommand}">
                       <StackPanel Orientation="Horizontal">
@@ -47,6 +48,16 @@
                   </StackPanel>
                 </StackPanel>
               </Border>
+
+              <Popup IsOpen="{Binding EmptyWarning}" Placement="Center">
+                <Border Padding="30" Background="#ADFF932E" BorderBrush="White" BorderThickness="2">
+                  <StackPanel>
+                    <Button Command="{Binding CancelCommand}" FontFamily="{DynamicResource IconFont}" Content="&#xE4F6;" FontSize="24" Padding="10" Margin="4" HorizontalAlignment="Right" VerticalAlignment="Top" HorizontalContentAlignment="Right" MaxWidth="50" Background="#ADFF932E" />
+
+                    <Label Classes="emptyMessage" Content="Måste välja en leverantör" />
+                  </StackPanel>
+                </Border>
+              </Popup>
 
   </StackPanel>
 </UserControl>

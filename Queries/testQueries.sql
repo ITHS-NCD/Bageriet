@@ -158,8 +158,8 @@ INSERT INTO suppliers(
 INSERT INTO ingredients(
     "itemNumber",
     "ingredientName",
-    "kgPrice",
-    "SupplierId"
+    "kgprice",
+    "supplierId"
 )VALUES(
     'ING-001',
     'Vetemjöl',

@@ -1,7 +1,7 @@
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
-using Avalonia.Controls.Platform;
 using Client.DTOs;
 using Client.Extensions;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -17,14 +17,14 @@ public partial class AddIngredientViewModel : ViewModelBase
     private readonly IGenericRepository<Ingredient> _repo;
     private readonly IGenericRepository<Supplier> _repoSupplier;
 
-    // [ObservableProperty]
-    // public partial IngredientListDto? Ingredient { get; set; }
+    [ObservableProperty]
+    public partial bool EmptyMessage { get; set; } = false;
 
     [ObservableProperty]
-    public partial SupplierListDto? SelectedSupplier { get; set; }
+    public partial bool EmptyWarning { get; set; } = false;
 
     [ObservableProperty]
-    public partial ObservableCollection<SupplierListDto> Suppliers { get; set; } = [];
+    public partial SupplierListDto SelectedSupplier { get; set; } = null!;
 
     [ObservableProperty]
     public partial string IngredientName { get; set; } = string.Empty;
@@ -33,7 +33,10 @@ public partial class AddIngredientViewModel : ViewModelBase
     public partial string ItemNumber { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial int KgPrice { get; set; }
+    public partial decimal KgPrice { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial ObservableCollection<SupplierListDto> Suppliers { get; set; } = [];
 
     public AddIngredientViewModel(IGenericRepository<Ingredient> repo, IGenericRepository<Supplier> repoSupplier)
     {
@@ -49,12 +52,24 @@ public partial class AddIngredientViewModel : ViewModelBase
 
     private async Task LoadSuppliers()
     {
-        var entities = await _repo!.ListAllAsync(new IngredientSpecification(null, null));
-
-        if (entities is not null)
+        try
         {
-            var suppliers = entities.Select(s => s.Supplier.MapTo());
-            Suppliers = new ObservableCollection<SupplierListDto>(suppliers.DistinctBy(x => x.Id));
+            var entities = await _repoSupplier.ListAllAsync(new SupplierSpecification(null, null));
+
+            if (entities is not null)
+            {
+                var suppliers = entities.Select(s => s.MapTo());
+                Suppliers = new ObservableCollection<SupplierListDto>(suppliers.Where(x => x.SupplierName != "Saknas").DistinctBy(x => x.Id));
+            }
+
+            if (!Suppliers.Any())
+            {
+                EmptyMessage = true;
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(ex.Message);
         }
     }
 
@@ -82,17 +97,19 @@ public partial class AddIngredientViewModel : ViewModelBase
 
                     ClearData();
                 }
+                else
+                {
+                    EmptyWarning = true;
+                }
 
 
             }
 
         }
-        catch (System.Exception)
+        catch (Exception ex)
         {
-
-            throw;
+            throw new Exception(ex.Message);
         }
-
     }
 
     private void ClearData()
@@ -100,6 +117,11 @@ public partial class AddIngredientViewModel : ViewModelBase
         IngredientName = string.Empty;
         ItemNumber = string.Empty;
         KgPrice = 0;
+    }
 
+    [RelayCommand]
+    private void Cancel()
+    {
+        EmptyWarning = false;
     }
 }

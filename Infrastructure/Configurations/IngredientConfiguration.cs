@@ -25,17 +25,19 @@ public class IngredientConfiguration : IEntityTypeConfiguration<Ingredient>
         builder.HasIndex(x => x.ItemNumber).IsUnique();
 
         builder.Property(p => p.KgPrice)
-            .HasColumnName("kgPrice")
+            .HasColumnName("kgprice")
             .HasPrecision(18, 2);
+
+        builder.Property(s => s.SupplierId)
+                .HasColumnName("supplierId");
 
         builder.HasOne(x => x.Supplier)
             .WithMany(x => x.Ingredients)
-            .HasForeignKey(x => x.SupplierId)
             .OnDelete(DeleteBehavior.SetNull);
 
-        // builder.ToTable(x => x.HasCheckConstraint(
-        //     "CK_IngredientPrice_NonNegative",
-        //     "kgprice >= 0"
-        // ));
+        builder.ToTable(x => x.HasCheckConstraint(
+            "CK_IngredientPrice_NonNegative",
+            "kgprice >= 0"
+        ));
     }
 }

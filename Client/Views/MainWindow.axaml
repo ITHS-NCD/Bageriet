@@ -26,25 +26,19 @@
 
                         <Button Classes="menu" Command="{Binding GoToIngredientsCommand}">
                             <StackPanel Orientation="Horizontal">
-                                <Label Classes="iconMenu" FontFamily="{DynamicResource IconFont}" Content="&#xE73E;" />
+                                <Label Classes="iconMenu" FontFamily="{DynamicResource IconFont}" Content="&#xE81C;" />
                                 <Label Content="Ingredienser" />
                             </StackPanel>
                         </Button>
 
                         <Button Classes="menu" Command="{Binding GoToSuppliersCommand}">
                             <StackPanel Orientation="Horizontal">
-                                <Label Classes="iconMenu" FontFamily="{DynamicResource IconFont}" Content="&#xE600;" />
+                                <Label Classes="iconMenu" FontFamily="{DynamicResource IconFont}" Content="&#xECD4;" />
                                 <Label Content="Leverantörer" />
                             </StackPanel>
                         </Button>
 
                     </StackPanel>
-                    <Button Classes="menu" Grid.Row="1" VerticalAlignment="Bottom" Margin="20 10" >
-                            <StackPanel Orientation="Horizontal">
-                                <Label FontFamily="{DynamicResource IconFont}" FontSize="24" Content="&#xE270;" Padding="0 4 3 0" />
-                                <Label Content="Inställningar" />
-                            </StackPanel>
-                        </Button>
                 </Grid>
             </Border>
             <UserControl Grid.Column="1" Padding="24" Content="{Binding CurrentView}" />

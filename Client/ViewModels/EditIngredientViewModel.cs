@@ -1,7 +1,7 @@
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
-using Avalonia.Controls.Platform;
 using Client.DTOs;
 using Client.Extensions;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -15,20 +15,32 @@ namespace Client.ViewModels;
 public partial class EditIngredientViewModel : ViewModelBase
 {
     private readonly IGenericRepository<Ingredient> _repo;
+    private readonly IGenericRepository<Supplier> _supplierRepo;
+
+    private readonly MainWindowViewModel _mainWindow;
     private int _id;
+    private Ingredient _ingredient = null!;
 
     [ObservableProperty]
-    public partial IngredientListDto? Ingredient { get; set; }
+    public partial IngredientListDto Ingredient { get; set; } = null!;
 
     [ObservableProperty]
     public partial SupplierListDto? SelectedSupplier { get; set; }
 
     [ObservableProperty]
+    public partial string? CurrentSupplier { get; set; }
+
+    [ObservableProperty]
+    public partial bool EmptyMessage { get; set; } = false;
+
+    [ObservableProperty]
     public partial ObservableCollection<SupplierListDto> Suppliers { get; set; } = [];
 
-    public EditIngredientViewModel(IGenericRepository<Ingredient> repo)
+    public EditIngredientViewModel(IGenericRepository<Ingredient> repo, IGenericRepository<Supplier> repository, MainWindowViewModel mainWindowViewModel)
     {
         _repo = repo;
+        _supplierRepo = repository;
+        _mainWindow = mainWindowViewModel;
         PageTitle = "Uppdatera leverantör";
     }
 
@@ -41,57 +53,48 @@ public partial class EditIngredientViewModel : ViewModelBase
     private async Task GetSupplier()
     {
         var entity = await _repo!.FindByIdAsync(_id);
-        var entities = await _repo!.ListAllAsync(new IngredientSpecification(null, null));
+        var entities = await _supplierRepo.ListAllAsync(new SupplierSpecification(null, null));
 
         if (entity is not null)
         {
+            _ingredient = entity;
+            var CurrentSup = entity.Supplier.MapTo();
+            CurrentSupplier = $"Nuvarande leverantör {CurrentSup.SupplierName}";
             var ingredient = entity.MapTo();
             Ingredient = ingredient;
         }
 
-        var suppliers = entities.Select(s => s.Supplier!.MapTo());
-        Suppliers = new ObservableCollection<SupplierListDto>(suppliers.DistinctBy(x => x.Id));
+        var suppliers = entities.Select(s => s.MapTo());
+        Suppliers = new ObservableCollection<SupplierListDto>(suppliers.Where(x => x.SupplierName != "Saknas").DistinctBy(x => x.Id));
+
+        if (Suppliers.Count <= 0)
+        {
+            EmptyMessage = true;
+        }
     }
 
     [RelayCommand]
     private async Task Save()
     {
-        if (Ingredient is not null && SelectedSupplier is not null)
+        try
         {
-            Ingredient ingredient = new()
+            if (Ingredient is not null && SelectedSupplier is not null)
             {
-                Id = Ingredient.Id,
-                IngredientName = Ingredient.IngredientName,
-                ItemNumber = Ingredient.ItemNumber,
-                KgPrice = Ingredient.KgPrice,
-                Supplier = new()
-                {
-                    SupplierName = SelectedSupplier.SupplierName,
-                    Address = new()
-                    {
-                        AddressLine = SelectedSupplier.Address,
-                        PostalCode = new()
-                        {
-                            Code = SelectedSupplier.PostalCode,
-                            City = new()
-                            {
-                                Name = SelectedSupplier.City
-                            }
-                        }
-                    },
-                    ContactPerson = new()
-                    {
-                        FirstName = SelectedSupplier.FirstName,
-                        LastName = SelectedSupplier.LastName,
-                        Email = SelectedSupplier.Email,
-                        Phone = SelectedSupplier.Phone
-                    }
-                }
+                _ingredient.IngredientName = Ingredient.IngredientName;
+                _ingredient.ItemNumber = Ingredient.ItemNumber;
+                _ingredient.KgPrice = Ingredient.KgPrice;
 
-            };
+                var supplier = await _supplierRepo.FindByIdAsync(SelectedSupplier.Id);
 
-            _repo.Update(ingredient);
-            await _repo.SaveAllAsync();
+                _ingredient.Supplier = supplier;
+
+                await _repo.SaveAllAsync();
+                _mainWindow.GoToIngredients();
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(ex.Message);
         }
     }
 }
