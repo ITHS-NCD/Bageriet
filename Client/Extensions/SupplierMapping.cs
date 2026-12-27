@@ -38,36 +38,4 @@ public static class SupplierMapping
             };
         }
     }
-
-
-
-    public static Supplier MapFrom(this SupplierListDto supplierListDto)
-    {
-        return new Supplier
-        {
-            Id = supplierListDto.Id,
-            SupplierName = supplierListDto.SupplierName,
-            Address = new()
-            {
-                AddressLine = supplierListDto.Address,
-                PostalCode = new()
-                {
-                    Code = supplierListDto.PostalCode,
-                    City = new()
-                    {
-                        Name = supplierListDto.City
-                    }
-                }
-            },
-            ContactPerson = new()
-            {
-                FirstName = supplierListDto.FirstName,
-                LastName = supplierListDto.LastName,
-                Email = supplierListDto.Email,
-                Phone = supplierListDto.Phone
-            },
-        };
-    }
-
-
 }
