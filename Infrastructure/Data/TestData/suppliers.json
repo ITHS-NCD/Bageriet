@@ -1,0 +1,47 @@
+[
+  {
+    "supplierName": "Martin & Servera",
+    "contactPersonId": 1,
+    "addressId": 1
+  },
+  {
+    "supplierName": "Kobia AB",
+    "contactPersonId": 2,
+    "addressId": 2
+  },
+  {
+    "supplierName": "KåKå AB",
+    "contactPersonId": 3,
+    "addressId": 3
+  },
+  {
+    "supplierName": "Nord Mills",
+    "contactPersonId": 4,
+    "addressId": 4
+  },
+  {
+    "supplierName": "Svenska Bageriimporten",
+    "contactPersonId": 5,
+    "addressId": 5
+  },
+  {
+    "supplierName": "Svea Ingredienser",
+    "contactPersonId": 6,
+    "addressId": 6
+  },
+  {
+    "supplierName": "Skåne Livsmedel",
+    "contactPersonId": 7,
+    "addressId": 7
+  },
+  {
+    "supplierName": "Malmö Bageriservice",
+    "contactPersonId": 8,
+    "addressId": 8
+  },
+  {
+    "supplierName": "Öresund Råvaror",
+    "contactPersonId": 9,
+    "addressId": 9
+  }
+]

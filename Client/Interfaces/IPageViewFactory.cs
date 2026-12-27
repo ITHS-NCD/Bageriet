@@ -6,5 +6,4 @@ namespace Client.Interfaces;
 public interface IPageViewFactory
 {
     ViewModelBase LoadPageViewModel(PageViewsEnum page);
-    ViewModelBase LoadPageViewModel(PageViewsEnum page, int id);
 }

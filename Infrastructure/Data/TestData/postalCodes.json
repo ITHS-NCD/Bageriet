@@ -1,38 +1,38 @@
 [
   {
     "code": "411 01",
-    "city": 1
+    "cityId": 1
   },
   {
     "code": "412 50",
-    "city": 1
+    "cityId": 1
   },
   {
     "code": "413 01",
-    "city": 1
+    "cityId": 1
   },
   {
     "code": "111 20",
-    "city": 2
+    "cityId": 2
   },
   {
     "code": "114 55",
-    "city": 2
+    "cityId": 2
   },
   {
     "code": "118 20",
-    "city": 2
+    "cityId": 2
   },
   {
     "code": "211 20",
-    "city": 3
+    "cityId": 3
   },
   {
     "code": "214 32",
-    "city": 3
+    "cityId": 3
   },
   {
     "code": "217 45",
-    "city": 3
+    "cityId": 3
   }
 ]

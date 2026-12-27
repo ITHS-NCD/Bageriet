@@ -48,30 +48,6 @@ public partial class EditSupplierViewModel : ViewModelBase
     {
         if (Supplier is not null)
         {
-            // Supplier supplier = new()
-            // {
-            //     Id = Supplier.Id,
-            //     SupplierName = Supplier.SupplierName,
-            //     ContactPerson = new ContactPerson
-            //     {
-            //         FirstName = Supplier.FirstName,
-            //         LastName = Supplier.LastName,
-            //         Email = Supplier.Email,
-            //         Phone = Supplier.Phone
-            //     },
-            //     Address = new Address
-            //     {
-            //         AddressLine = Supplier.Address,
-            //         PostalCode = new PostalCode
-            //         {
-            //             Code = Supplier.PostalCode,
-            //             City = new City
-            //             {
-            //                 Name = Supplier.City
-            //             }
-            //         }
-            //     }
-            // };
             _editSupplier.Id = Supplier.Id;
             _editSupplier.SupplierName = Supplier.SupplierName;
             _editSupplier.ContactPerson.FirstName = Supplier.FirstName;
@@ -82,7 +58,6 @@ public partial class EditSupplierViewModel : ViewModelBase
             _editSupplier.Address.PostalCode.Code = Supplier.PostalCode;
             _editSupplier.Address.PostalCode.City.Name = Supplier.City;
 
-            // _repo.Update(_editSupplier);
             await _repo.SaveAllAsync();
 
             _mainWindow.GoToSuppliers();

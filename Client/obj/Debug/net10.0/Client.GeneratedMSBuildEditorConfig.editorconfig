@@ -7,11 +7,31 @@ build_property.AvaloniaNameGeneratorFilterByNamespace = *
 build_property.AvaloniaNameGeneratorViewFileNamingStrategy = NamespaceAndClassName
 build_property.AvaloniaNameGeneratorAttachDevTools = true
 build_property.AvaloniaUseCompiledBindingsByDefault = true
+build_property.AvaloniaUseCompiledBindingsByDefault = true
+build_property.AvaloniaMainPackageVersion = 12.1.3
 build_property.AvaloniaMainPackageVersion = 12.1.3
 build_property.AvaloniaPreviewerNetCoreToolPath = C:\Users\raffe\.nuget\packages\avalonia\12.1.3\buildTransitive\\..\tools\net8.0\designer\Avalonia.Designer.HostApp.dll
-build_property.AvaloniaResourcePaths = C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Fonts\Montserrat-Bold.ttf,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Fonts\Montserrat-Italic.ttf,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Fonts\Montserrat-Regular.ttf,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Fonts\Phosphor.ttf,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Resources\AppResources.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Resources\ColorsResources.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\AppStyles.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\ButtonStyles.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\LabelStyles.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\MenuButtonStyles.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\TextBlockStyles.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\TextBoxStyles.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\App.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\AppStyles.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\TextBlockStyles.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\AddIngredientView.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\AddSupplierView.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\EditIngredientView.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\EditSupplierView.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\HomeView.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\IngredientView.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\MainWindow.axaml,C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\SupplierView.axaml
+build_property.AvaloniaResourcePaths = c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Fonts\Montserrat-Bold.ttf,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Fonts\Montserrat-Italic.ttf,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Fonts\Montserrat-Regular.ttf,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Fonts\Phosphor.ttf,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Resources\AppResources.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Resources\ColorsResources.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\AppStyles.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\ButtonStyles.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\LabelStyles.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\MenuButtonStyles.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\TextBlockStyles.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\TextBoxStyles.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\App.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\AppStyles.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Assets\Styles\TextBlockStyles.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\AddIngredientView.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\AddSupplierView.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\EditIngredientView.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\EditSupplierView.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\HomeView.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\IngredientView.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\MainWindow.axaml,c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\Views\SupplierView.axaml
 build_property.TargetFramework = net10.0
 build_property.TargetFramework = net10.0
+build_property.TargetFramework = net10.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.RuntimeIdentifier = 
+build_property.AppHostRuntimeIdentifier = win-x64
+build_property.DefaultAppHostRuntimeIdentifier = win-x64
+build_property.NETCoreSdkPortableRuntimeIdentifier = win-x64
+build_property.IsTestProject = 
+build_property.HasAvaloniaDiagnosticsSupport = true
+build_property._AvnB64ProjectAssetsFile = YzpcVXNlcnNccmFmZmVcRG9jdW1lbnRzXMOWdm5pbmdhclxEYXRhYmFzaGFudGVyaW5nX0lubMOkbW5pbmdzdXBwZ2lmdC0zXENsaWVudFxvYmpccHJvamVjdC5hc3NldHMuanNvbg==
+build_property._AvnB64ProjectDepsFilePath = 
+build_property._AvnB64ProjectRuntimeConfigFilePath = 
+build_property._AvnB64IntermediateOutputPath = b2JqXERlYnVnXG5ldDEwLjBc
+build_property._AvnB64PublishDir = YmluXERlYnVnXG5ldDEwLjBccHVibGlzaFw=
+build_property._AvnB64AvaloniaPreviewerNetCoreToolPath = QzpcVXNlcnNccmFmZmVcLm51Z2V0XHBhY2thZ2VzXGF2YWxvbmlhXDEyLjEuM1xidWlsZFRyYW5zaXRpdmVcXC4uXHRvb2xzXG5ldDguMFxkZXNpZ25lclxBdmFsb25pYS5EZXNpZ25lci5Ib3N0QXBwLmRsbA==
+build_property._AvnLicenseKeyProducts = 
+build_property._AvnHasLicenseKey = 
+build_property.AvaloniaUILicenseDisableTask = 
 build_property.TargetPlatformMinVersion = 
 build_property.TargetPlatformMinVersion = 
 build_property.UsingMicrosoftNETSdkWeb = 
@@ -31,63 +51,62 @@ build_property._MvvmToolkitIsUsingWindowsRuntimePack = false
 build_property.CsWinRTComponent = 
 build_property.CsWinRTAotOptimizerEnabled = 
 build_property.CsWinRTAotWarningLevel = 
-build_property.TargetFrameworkIdentifier = .NETCoreApp
 build_property.TargetFrameworkVersion = v10.0
 build_property.EntryPointFilePath = 
 build_property.RootNamespace = Client
-build_property.ProjectDir = C:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\
+build_property.ProjectDir = c:\Users\raffe\Documents\Övningar\Databashantering_Inlämningsuppgift-3\Client\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/App.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Styles/AppStyles.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Styles/AppStyles.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Styles/TextBlockStyles.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Styles/TextBlockStyles.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/AddIngredientView.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/AddIngredientView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/AddSupplierView.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/AddSupplierView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/EditIngredientView.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/EditIngredientView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/EditSupplierView.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/EditSupplierView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/HomeView.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/HomeView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/IngredientView.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/IngredientView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/MainWindow.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/MainWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/SupplierView.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Views/SupplierView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Resources/AppResources.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Resources/AppResources.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaResource
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Resources/ColorsResources.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Resources/ColorsResources.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaResource
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Styles/ButtonStyles.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Styles/ButtonStyles.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaResource
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Styles/LabelStyles.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Styles/LabelStyles.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaResource
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Styles/MenuButtonStyles.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Styles/MenuButtonStyles.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaResource
 
-[C:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Styles/TextBoxStyles.axaml]
+[c:/Users/raffe/Documents/Övningar/Databashantering_Inlämningsuppgift-3/Client/Assets/Styles/TextBoxStyles.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaResource

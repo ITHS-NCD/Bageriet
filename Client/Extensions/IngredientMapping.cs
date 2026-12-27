@@ -16,24 +16,4 @@ public static class IngredientMapping
             Supplier = ingredient.Supplier is null ? "Saknas" : ingredient.Supplier.SupplierName
         };
     }
-
-    // public static Ingredient MapFrom(this IngredientListDto ingredientListDto)
-    // {
-    //     return new Ingredient
-    //     {
-    //         Id = ingredientListDto.Id,
-    //         IngredientName = ingredientListDto.IngredientName,
-    //         ItemNumber = ingredientListDto.ItemNumber,
-    //         KgPrice = ingredientListDto.KgPrice,
-    //         Supplier = new()
-    //         {
-    //             SupplierName = ingredientListDto.Supplier,
-    //             Address = new()
-    //             {
-    //                 AddressLine = ingredientListDto.s
-    //             }
-    //         }
-
-    //     };
-    // }
 }

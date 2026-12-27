@@ -21,7 +21,5 @@ public class IngredientSpecification : BaseSpecification<Ingredient>
 
         AddInclude(x => x.Supplier!.ContactPerson);
         AddInclude(x => x.Supplier!.Address.PostalCode.City);
-        // AddInclude("Supplier,ContactPerson");
-        // AddInclude("Supplier.Address.PostalCode.City");
     }
 }
